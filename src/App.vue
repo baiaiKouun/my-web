@@ -3,14 +3,6 @@ import { ref } from "vue";
 import LoadingScreen from "./components/LoadingScreen.vue";
 
 const isLoading = ref(true);
-
-const currentDate = (() => {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y} · ${m} · ${day}`;
-})();
 </script>
 
 <template>
@@ -29,31 +21,34 @@ const currentDate = (() => {
       <!-- CRT 暗角与微曲面玻璃光影 -->
       <div class="crt-vignette pointer-events-none absolute inset-0 z-20"></div>
 
-      <!-- 顶部 HUD 状态栏（保留左上角、右上角及横线） -->
+      <!-- 顶部 HUD 状态栏（左侧标题，右上角增大凸显的导航按钮） -->
       <header class="relative z-10 w-full shrink-0">
         <div
-          class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-medium tracking-wider text-black/75 sm:text-[13px] md:text-[14px]"
+          class="flex flex-wrap items-center justify-between gap-2 font-mono tracking-wider"
         >
-          <div class="flex items-center gap-2 sm:gap-4">
-            <span class="text-black">[baiaikouun's web v0.1]</span>
-            <nav class="inline-flex items-center gap-1 text-xs sm:gap-1.5 sm:text-[13px]">
-              <RouterLink
-                to="/"
-                class="rounded-[2px] px-1.5 py-0.5 text-black/60 transition-colors hover:text-black aria-[current=page]:bg-black aria-[current=page]:font-bold aria-[current=page]:text-white"
-              >
-                [ 01: 首页 ]
-              </RouterLink>
-              <RouterLink
-                to="/text-lab"
-                class="rounded-[2px] px-1.5 py-0.5 text-black/60 transition-colors hover:text-black aria-[current=page]:bg-black aria-[current=page]:font-bold aria-[current=page]:text-white"
-              >
-                [ 02: 文字实验室 ]
-              </RouterLink>
-            </nav>
-          </div>
-          <span>[SYSTEM · {{ currentDate }}]</span>
+          <span class="font-bold text-black text-xs sm:text-sm md:text-base">[baiaikouun's web v0.1]</span>
+          <nav class="inline-flex flex-wrap items-center justify-end gap-1.5 text-xs sm:gap-2 sm:text-sm md:text-[15px]">
+            <RouterLink
+              to="/"
+              class="rounded-[2px] px-2 py-0.5 text-black/65 transition-colors hover:bg-black/10 hover:text-black aria-[current=page]:bg-black aria-[current=page]:font-bold aria-[current=page]:text-white sm:px-2.5 sm:py-1"
+            >
+              [ 01: 首页 ]
+            </RouterLink>
+            <RouterLink
+              to="/text-lab"
+              class="rounded-[2px] px-2 py-0.5 text-black/65 transition-colors hover:bg-black/10 hover:text-black aria-[current=page]:bg-black aria-[current=page]:font-bold aria-[current=page]:text-white sm:px-2.5 sm:py-1"
+            >
+              [ 02: 文字实验室 ]
+            </RouterLink>
+            <RouterLink
+              to="/calendar"
+              class="rounded-[2px] px-2 py-0.5 text-black/65 transition-colors hover:bg-black/10 hover:text-black aria-[current=page]:bg-black aria-[current=page]:font-bold aria-[current=page]:text-white sm:px-2.5 sm:py-1"
+            >
+              [ 03: 日历 ]
+            </RouterLink>
+          </nav>
         </div>
-        <div class="mt-2.5 w-full border-b border-dotted border-black/35 sm:mt-3"></div>
+        <div class="mt-2 w-full border-b border-dotted border-black/35 sm:mt-2.5"></div>
       </header>
 
       <!-- 中间内容区域：恰好占满剩余高度，无任何垂直滚动条 -->

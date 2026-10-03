@@ -20,6 +20,12 @@
       >
         文字实验室
       </RouterLink>
+      <RouterLink
+        to="/calendar"
+        class="text-[15px] leading-[1.33] tracking-[-0.015em] text-black/[0.54] transition-colors duration-200 hover:text-[#1d1d1f] aria-[current=page]:font-medium aria-[current=page]:text-[#1d1d1f]"
+      >
+        日历
+      </RouterLink>
     </nav>
   </div>
 </template>
