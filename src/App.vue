@@ -26,7 +26,7 @@ const isLoading = ref(true);
         <div
           class="flex flex-wrap items-center justify-between gap-2 font-mono tracking-wider"
         >
-          <span class="font-bold text-black text-xs sm:text-sm md:text-base">[baiaikouun's web v0.1]</span>
+          <span class="font-bold text-black text-xs sm:text-sm md:text-base">[baiaikouun's TV]</span>
           <nav class="inline-flex flex-wrap items-center justify-end gap-1.5 text-xs sm:gap-2 sm:text-sm md:text-[15px]">
             <RouterLink
               to="/"
