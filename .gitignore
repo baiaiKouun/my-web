@@ -1,19 +1,30 @@
-node_modules/
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-dist/
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
 
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-
+.idea
 .DS_Store
-*.log
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.npmrc
 
-.env*
-!.env.example
-
-backend/.venv/
-backend/__pycache__/
-*.py[cod]
-backend/*.db
-backend/*.db-*
-BLOG_REBUILD_PLAN.md
+backup/
+.env
+redoxchess-engine/
