@@ -9,9 +9,9 @@ export const config = {
         },
         design: {
             title: "FULL-STACK",
-            description: "Modern web development & scalable applications",
-            details: "Building responsive and performant web applications using React, Next.js, Node.js, and databases. Creating seamless user experiences with modern UI/UX principles.",
-            tools: ["React", "Next.js", "Node.js", "TypeScript", "MongoDB", "PostgreSQL", "TailwindCSS", "REST APIs", "Docker", "Git"]
+            description: "Building backend services & full-stack products",
+            details: "Building services in Java with Spring and PostgreSQL — API design, data modeling, and containerized delivery with Docker and Git. Working across the stack with TypeScript and Vue when a product needs a front end.",
+            tools: ["Java", "Spring Boot", "PostgreSQL", "MyBatis", "Redis", "Docker", "Git", "TypeScript", "Vue", "REST APIs"]
         }
     }
 };
