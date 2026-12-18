@@ -8,16 +8,7 @@ import TechStackNew from "./TechStackNew";
 import setSplitText from "./utils/splitText";
 
 const MainContainer = () => {
-  useEffect(() => {
-    const resizeHandler = () => {
-      setSplitText();
-    };
-    resizeHandler();
-    window.addEventListener("resize", resizeHandler);
-    return () => {
-      window.removeEventListener("resize", resizeHandler);
-    };
-  }, []);
+  useEffect(setSplitText, []);
 
   return (
     <div className="container-main">

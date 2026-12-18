@@ -76,7 +76,7 @@ const WhatIDoBackground = () => {
     let seeds: Float32Array = new Float32Array(0);
     let darkCells: Uint8Array = new Uint8Array(0);
     let boost: Float32Array = new Float32Array(0);
-    let visible = true;
+    let visible = false;
     let raf = 0;
     let lastFrame = 0;
     let lastNow = 0;
@@ -330,24 +330,26 @@ const WhatIDoBackground = () => {
     };
 
     const loop = (now: number) => {
-      raf = requestAnimationFrame(loop);
       if (!visible) return;
-      if (now - lastFrame < FRAME_MS) return;
+      if (!reduceMotion) raf = requestAnimationFrame(loop);
+      if (!reduceMotion && now - lastFrame < FRAME_MS) return;
       lastFrame = now;
       draw(now);
     };
 
     build();
-    raf = requestAnimationFrame(loop);
 
     const ro = new ResizeObserver(() => {
       build();
+      if (visible && reduceMotion) draw(performance.now());
     });
     ro.observe(canvas);
 
     const io = new IntersectionObserver(
       (entries) => {
-        visible = entries[0]?.isIntersecting ?? true;
+        visible = entries[entries.length - 1].isIntersecting;
+        cancelAnimationFrame(raf);
+        if (visible) raf = requestAnimationFrame(loop);
       },
       { rootMargin: "120px" }
     );

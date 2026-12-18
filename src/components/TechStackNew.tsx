@@ -1,3 +1,4 @@
+import BackgroundVideo from "./BackgroundVideo";
 import "./styles/TechStackNew.css";
 
 interface TechItem {
@@ -47,9 +48,7 @@ const TechStackNew = () => {
   return (
     <div className="techstack-new" id="tech-stack">
       <div className="techstack-background">
-        <video autoPlay loop muted playsInline>
-          <source src="/video/video.webm" type="video/webm" />
-        </video>
+        <BackgroundVideo />
         <div className="techstack-background-overlay"></div>
       </div>
       <div className="techstack-content">

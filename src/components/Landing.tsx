@@ -1,3 +1,4 @@
+import BackgroundVideo from "./BackgroundVideo";
 import "./styles/Landing.css";
 
 const Landing = () => {
@@ -5,9 +6,7 @@ const Landing = () => {
     <>
       <div className="landing-section" id="landingDiv">
         <div className="landing-background">
-          <video autoPlay loop muted playsInline>
-            <source src="/video/video.webm" type="video/webm" />
-          </video>
+          <BackgroundVideo />
           <div className="landing-background-overlay"></div>
         </div>
         <div className="landing-container">

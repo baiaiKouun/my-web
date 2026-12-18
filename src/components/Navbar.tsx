@@ -1,17 +1,16 @@
 import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
-import { gsap } from "gsap";
 import Lenis from "lenis";
 import "./styles/Navbar.css";
 
-gsap.registerPlugin(ScrollTrigger);
+
 export let lenis: Lenis | null = null;
 
 const Navbar = () => {
   useEffect(() => {
     // Initialize Lenis smooth scroll
-    lenis = new Lenis({
+    const scroll = new Lenis({
+      autoRaf: true,
       duration: 1.7,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
@@ -22,47 +21,23 @@ const Navbar = () => {
       infinite: false,
     });
 
-    // Start paused
-    lenis.stop();
-
-    // Handle smooth scroll animation frame
-    function raf(time: number) {
-      lenis?.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    // Handle navigation links
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          if (section && lenis) {
-            const target = document.querySelector(section) as HTMLElement;
-            if (target) {
-              lenis.scrollTo(target, {
-                offset: 0,
-                duration: 1.5,
-              });
-            }
-          }
-        }
-      });
-    });
-
-    // Handle resize
-    window.addEventListener("resize", () => {
-      lenis?.resize();
-    });
+    lenis = scroll;
+    if (!document.querySelector(".main-active")) scroll.stop();
 
     return () => {
-      lenis?.destroy();
+      scroll.destroy();
+      lenis = null;
     };
   }, []);
+
+  function navigate(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (window.innerWidth <= 1024 || !lenis) return;
+    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    lenis.scrollTo(target, { duration: 1.5 });
+  }
+
   return (
     <>
       <div className="header">
@@ -75,12 +50,12 @@ const Navbar = () => {
         </a>
         <ul>
           <li>
-            <a data-href="#what-i-do" href="#what-i-do">
+            <a onClick={navigate} href="#what-i-do">
               <HoverLinks text="about" />
             </a>
           </li>
           <li>
-            <a data-href="#work" href="#work">
+            <a onClick={navigate} href="#work">
               <HoverLinks text="work" />
             </a>
           </li>
