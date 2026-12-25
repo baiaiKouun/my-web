@@ -5,10 +5,11 @@ const Landing = () => {
   return (
     <>
       <div className="landing-section" id="landingDiv">
-        <div className="landing-background">
-          <BackgroundVideo />
-          <div className="landing-background-overlay"></div>
-        </div>
+        <BackgroundVideo
+          className="landing-background"
+          src="/video/agent-network.webm"
+          poster="/video/agent-network.jpg"
+        />
         <div className="landing-container">
           <div className="landing-intro">
             <h2>Hello! This is</h2>

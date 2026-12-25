@@ -1,6 +1,16 @@
 import { useEffect, useRef } from "react";
 
-export default function BackgroundVideo() {
+interface BackgroundVideoProps {
+  src?: string;
+  poster?: string;
+  className?: string;
+}
+
+export default function BackgroundVideo({
+  src = "/video/video.webm",
+  poster,
+  className,
+}: BackgroundVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -17,7 +27,19 @@ export default function BackgroundVideo() {
       observer.disconnect();
       video.pause();
     };
-  }, []);
+  }, [src]);
 
-  return <video ref={ref} loop muted playsInline preload="none" aria-hidden="true" src="/video/video.webm" />;
+  return (
+    <video
+      ref={ref}
+      className={className}
+      loop
+      muted
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      poster={poster}
+      src={src}
+    />
+  );
 }

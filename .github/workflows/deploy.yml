@@ -1,0 +1,63 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 发布当前 main 或回滚到上一版
+        type: choice
+        options: [publish, rollback]
+        default: publish
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        if: inputs.operation != 'rollback'
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install, lint and build
+        if: inputs.operation != 'rollback'
+        run: |
+          npm ci
+          npm run lint -- --max-warnings 0
+          npm run build
+      - name: Deploy and verify
+        env:
+          HOST: ${{ secrets.SERVER_HOST }}
+          DEPLOY_USER: ${{ secrets.SERVER_USER }}
+          KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          HOST_KEYS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          OPERATION: ${{ inputs.operation || 'publish' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          umask 077
+          mkdir -p ~/.ssh
+          trap 'rm -f ~/.ssh/id_ed25519' EXIT
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$HOST_KEYS" | tr -d '\r' > ~/.ssh/known_hosts
+          unset KEY HOST_KEYS GH_TOKEN
+          remote="$DEPLOY_USER@$HOST"
+          export RSYNC_RSH="ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20"
+          if [[ "$OPERATION" == publish ]]; then
+            rsync -rzc --delete --timeout=90 dist/ "$remote:./"
+          fi
+          $RSYNC_RSH "$remote" "$OPERATION"
